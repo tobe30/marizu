@@ -12,6 +12,7 @@ const projects = [
   ["Macbook", "Apple Macbook Pro", "React, TailwindCSS, Gsap, 3D-Animation", "/projects/macbook.png",  "https://macbook-fawn.vercel.app", "https://github.com/tobe30/macbook"],
   ["Lecture Hub", "A platform for hosting and managing online lectures and courses.", "React, TailwindCSS, Node.js, Express, MongoDB", "/projects/lecture.png",  "https://lecture-hub.vercel.app", "https://github.com/tobe30/lecture-hub"],
   ["CropCura AI", "AI-powered agricultural solution for crop management and yield optimization.", "Reactjs, tailwindcss", "/projects/cropcura.png", "https://www.cropcura.com"],
+  ["Gate Homes", "Gate Homes started with one conviction: booking or buying a home in Lagos shouldn't feel like a gamble.", "", "/projects/gatehomes.png", "https://gatehomesbooking.com"],
   ["MAEIX", "One assistant that controls your car, phone and home. The long game.", "Python, LLMs, IoT, Voice"],
 ];
 // TECH STACK: Edit the tool lists shown in the interactive tabs.
@@ -246,7 +247,7 @@ function Home() {
                     <div className="project-meta">
                       <span>
                         0{i + 1}
-                        {i === 4 && " / IN PROGRESS"}
+                        {p[0] === "MAEIX" && " / IN PROGRESS"}
                       </span>
                       <span>PROJECT NOTES</span>
                     </div>
@@ -256,7 +257,7 @@ function Home() {
                     </h3>
                     <p className="project-summary">{p[1]}</p>
                     <div className="tag-list">
-                      {p[2].split(", ").map((x) => (
+                      {(p[2] || "").split(", ").filter(Boolean).map((x) => (
                         <span className="badge tech-tag" key={x}>
                           {x}
                         </span>
@@ -278,7 +279,7 @@ function Home() {
                       <img className="project-image" src={p[3]} alt={`${p[0]} website homepage`} />
                     ) : (
                       <div className="project-poster">
-                        <div className="poster-topline"><span>PROJECT NOTES</span><span>0{i + 1} / 05</span></div>
+                        <div className="poster-topline"><span>PROJECT NOTES</span><span>0{i + 1} / 0{projects.length}</span></div>
                         <span className="poster-glyph">{["⌂", "⌖", "⌁", "▤", "◉"][i]}</span>
                         <h4>{p[0]}</h4>
                         <p>{p[1]}</p>
